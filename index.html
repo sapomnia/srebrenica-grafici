@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grafici Srebrenica &mdash; Fanpage</title>
+<style>
+body{font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  max-width:880px;margin:0 auto;padding:32px 20px 64px;color:#16211C;background:#fff}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{color:#5A6A61;margin:0 0 28px;font-size:14px}
+h2{font-size:15px;margin:34px 0 8px}
+code{background:#F2F2EE;padding:2px 5px;border-radius:3px;font-size:13px}
+iframe{border:0;display:block;width:100%;background:#F7F7F4}
+.box{border:1px solid #E2E4DE;margin-bottom:8px}
+</style>
+</head>
+<body>
+<h1>Grafici Srebrenica per Fanpage</h1>
+<p class="sub">Anteprima dei due grafici pubblicati in questo repository. Ogni grafico vive in una sottocartella e si embedda via iframe.</p>
+
+<h2>1. Le vittime per anno di nascita &mdash; <code>/coorti/</code></h2>
+<div class="box"><iframe src="coorti/" height="740" title="Le vittime di Srebrenica per anno di nascita" scrolling="no"></iframe></div>
+
+<h2>2. Le due Srebrenica &mdash; <code>/due-srebrenica/</code></h2>
+<div class="box"><iframe src="due-srebrenica/" height="660" title="Le due Srebrenica" scrolling="no"></iframe></div>
+
+<script>
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d||d.type!=='fp-embed-height') return;
+  var f=document.querySelectorAll('iframe');
+  for(var i=0;i<f.length;i++) if(f[i].contentWindow===e.source) f[i].style.height=d.height+'px';
+});
+</script>
+</body>
+</html>

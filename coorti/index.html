@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le vittime di Srebrenica per anno di nascita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Archivo:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F7F7F4; --ink:#16211C; --dim:#5A6A61; --rule:#DCDFD8;
+  --mark:47,74,63; --accent:#9C7430;
+  --pot:#5E7F54; --forest:#46658A;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased}
+.fp{max-width:900px;margin:0 auto;padding:20px 18px 14px;display:flex;
+  flex-direction:column;gap:0}
+h1{font-family:var(--serif);font-weight:400;margin:0;
+  font-size:clamp(21px,2.9vw,27px);line-height:1.18;letter-spacing:-.011em;
+  text-wrap:balance;color:var(--ink)}
+.source{font-size:12px;line-height:1.45;color:var(--dim);margin:9px 0 0;
+  max-width:74ch}
+.chart{margin-top:20px}
+.readout{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;min-height:17px;
+  font-variant-numeric:tabular-nums;margin-bottom:7px}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.credit{margin-top:16px;padding-top:11px;border-top:1px solid var(--rule);
+  font-size:11px;color:var(--dim);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="fp">
+  <h1>Le 8.373 vittime di Srebrenica, una per una, per anno di nascita</h1>
+  <p class="source">Fonte: elenco del Memoriale di Poto&ccaron;ari (Remembering Srebrenica) e RFE/RL, &laquo;Faces of Srebrenica&raquo;, 2015. Ogni segno &egrave; una persona. 8.150 vittime hanno un anno di nascita noto, 223 no e sono raccolte nella colonna a destra.</p>
+  <div class="chart">
+    <p class="readout" id="readout">&nbsp;</p>
+    <canvas id="cv"></canvas>
+  </div>
+  <p class="credit">Grafico creato con Claude Opus 5</p>
+</div>
+<script>
+var EMBED_ID='srebrenica-coorti';
+var D={"y0":1907,"counts":[2,2,0,4,1,3,3,3,2,1,6,10,5,31,6,14,14,20,20,22,40,67,77,56,47,78,85,82,112,102,126,167,137,151,140,123,110,95,94,130,121,115,147,147,108,186,150,169,167,163,139,147,184,187,167,197,164,167,196,170,157,164,172,167,189,222,192,274,280,261,274,206,131,56,18,4,1,1,0,0,2],"unknown":223}, Y0=D.y0, C=D.counts, UNK=D.unknown, NY=C.length;
+var IT=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
+(function(){
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var out=document.getElementById('readout');
+  var W=0,H=0,bin=1,nB=0,colW=0,PITCH=3,MW=2,base=0,unkX=0,GAP=0,hi=-2,bins=[];
+  var PADT=6, PADB=24;
+
+  function makeBins(b){
+    var a=[];
+    for(var i=0;i<NY;i+=b){
+      var s=0; for(var k=i;k<i+b&&k<NY;k++) s+=C[k];
+      a.push({y0:Y0+i, y1:Math.min(Y0+i+b-1,Y0+NY-1), n:s});
+    }
+    return a;
+  }
+  function layout(){
+    W=cv.parentNode.clientWidth; if(!W) return;
+    PITCH = W<480?2:3; MW = PITCH-1;
+    GAP = W<480?14:22;
+    var UNKW=0, chosen=1;
+    for(var t=0;t<3;t++){
+      var b=[1,2,5][t];
+      var n=Math.ceil(NY/b);
+      var w=Math.floor((W-GAP-Math.max(8,PITCH*3))/n);
+      if(w>=7||b===5){ chosen=b; nB=n; colW=w; break; }
+    }
+    bin=chosen; bins=makeBins(bin);
+    if(colW<3) colW=3;
+    var mpr=Math.max(1,Math.floor((colW-1)/PITCH));
+    cv._mpr=mpr;
+    unkX=nB*colW+GAP;
+    var maxRows=0;
+    for(var i=0;i<bins.length;i++) maxRows=Math.max(maxRows,Math.ceil(bins[i].n/mpr));
+    maxRows=Math.max(maxRows,Math.ceil(UNK/mpr));
+    H=PADT+maxRows*PITCH+PADB;
+    base=H-PADB;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function col(x,n,c){
+    ctx.fillStyle=c; var mpr=cv._mpr;
+    for(var k=0;k<n;k++){
+      var r=Math.floor(k/mpr), o=k%mpr;
+      ctx.fillRect(x+o*PITCH, base-(r+1)*PITCH, MW, MW);
+    }
+  }
+  function paint(){
+    if(!W||!colW) return;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<bins.length;i++)
+      col(i*colW,bins[i].n, i===hi?'#9C7430':'rgba(47,74,63,.72)');
+    col(unkX,UNK, hi===-1?'#9C7430':'rgba(90,106,97,.55)');
+    ctx.fillStyle='#DCDFD8';
+    ctx.fillRect(0,base+3,nB*colW-1,1);
+    ctx.fillRect(unkX,base+3,Math.max(8,PITCH*3),1);
+    ctx.fillStyle='#5A6A61';
+    ctx.font='500 10px Archivo, Helvetica Neue, Arial, sans-serif';
+    ctx.textBaseline='top';
+    var step = colW*(10/bin) < 34 ? 20 : 10;
+    ctx.textAlign='center';
+    for(var i=0;i<bins.length;i++){
+      var b=bins[i], m=Math.ceil(b.y0/step)*step;
+      if(m>b.y1) continue;
+      ctx.fillText(String(m), i*colW+colW/2, base+9);
+    }
+    ctx.textAlign='center';
+    ctx.fillText('ignoto', unkX+Math.max(8,PITCH*3)/2, base+9);
+  }
+  function at(e){
+    if(!W||!colW) return -2;
+    var r=cv.getBoundingClientRect(), x=(e.clientX!==undefined?e.clientX:0)-r.left;
+    var uw=Math.max(8,PITCH*3);
+    if(x>=unkX-10&&x<=unkX+uw+10) return -1;
+    if(x>=0&&x<nB*colW) return Math.floor(x/colW);
+    return -2;
+  }
+  function show(t){
+    if(t===hi) return; hi=t; paint();
+    if(t===-2){ out.innerHTML='&nbsp;'; return; }
+    if(t===-1){ out.textContent=IT(UNK)+' persone \u00b7 anno di nascita ignoto'; return; }
+    var b=bins[t]; if(!b){ out.innerHTML='&nbsp;'; return; }
+    var lab = b.y0===b.y1 ? String(b.y0) : b.y0+'-'+b.y1;
+    var age = b.y0===b.y1 ? 'avevano '+(1995-b.y0)+' anni'
+                          : 'avevano fra '+(1995-b.y1)+' e '+(1995-b.y0)+' anni';
+    out.textContent = lab+' \u00b7 '+IT(b.n)+(b.n===1?' persona \u00b7 ':' persone \u00b7 ')+age;
+  }
+  cv.addEventListener('pointermove',function(e){ show(at(e)); });
+  cv.addEventListener('pointerdown',function(e){ show(at(e)); });
+  cv.addEventListener('pointerleave',function(){ show(-2); });
+  function redraw(){ layout(); paint(); }
+  redraw();
+  var lastW=W;
+  function relayout(){ var w=cv.parentNode.clientWidth;
+    if(!w||w===lastW) return; lastW=w; redraw(); }
+  addEventListener('resize',relayout);
+  if(typeof ResizeObserver==='function') new ResizeObserver(relayout).observe(cv.parentNode);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(paint);
+})();
+/* comunica l'altezza al documento che ospita l'iframe */
+(function(){
+  var last=0;
+  function send(){
+    var h=Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if(h===last) return; last=h;
+    try{ parent.postMessage({type:'fp-embed-height',id:EMBED_ID,height:h},'*'); }catch(e){}
+  }
+  addEventListener('load',send); addEventListener('resize',send);
+  setTimeout(send,120); setTimeout(send,600); setTimeout(send,1500);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(send);
+})();
+
+</script>
+
+</body>
+</html>

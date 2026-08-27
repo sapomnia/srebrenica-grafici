@@ -1,0 +1,111 @@
+# Grafici Srebrenica — Fanpage
+
+Due grafici interattivi autonomi, pronti per GitHub Pages e per l'embed via iframe.
+
+| Cartella | Grafico | Altezza consigliata |
+|---|---|---|
+| `coorti/` | Le 8.373 vittime di Srebrenica, una per una, per anno di nascita | `740` |
+| `due-srebrenica/` | Le due Srebrenica: le età di chi morì a Potočari e di chi morì nel bosco | `660` |
+
+Ogni file è autonomo: nessuna libreria esterna, nessuna chiamata di rete a runtime.
+L'unica risorsa remota sono i font Google (Newsreader e Archivo), con fallback di sistema
+già dichiarato se non caricano.
+
+---
+
+## 1. Pubblicare su GitHub Pages
+
+Da questa cartella:
+
+```bash
+git init -b main
+git add -A
+git commit -m "Grafici Srebrenica per Fanpage"
+gh repo create srebrenica-grafici --public --source=. --push
+```
+
+Poi attivare Pages:
+
+```bash
+gh api -X POST repos/:owner/srebrenica-grafici/pages -f source[branch]=main -f source[path]=/
+```
+
+In alternativa, a mano: **Settings → Pages → Source**, ramo `main`, cartella `/ (root)`, Salva.
+
+Dopo un paio di minuti i grafici sono a:
+
+- `https://<utente>.github.io/srebrenica-grafici/coorti/`
+- `https://<utente>.github.io/srebrenica-grafici/due-srebrenica/`
+
+La pagina `index.html` alla radice mostra entrambi in anteprima, utile per il controllo finale.
+
+---
+
+## 2. Embeddare in un articolo
+
+Sostituire `<utente>` con il proprio nome utente GitHub.
+
+```html
+<iframe src="https://<utente>.github.io/srebrenica-grafici/coorti/"
+        width="100%" height="740" scrolling="no" loading="lazy"
+        style="border:0;display:block;max-width:100%"
+        title="Le 8.373 vittime di Srebrenica per anno di nascita"></iframe>
+```
+
+```html
+<iframe src="https://<utente>.github.io/srebrenica-grafici/due-srebrenica/"
+        width="100%" height="660" scrolling="no" loading="lazy"
+        style="border:0;display:block;max-width:100%"
+        title="Le due Srebrenica: le età delle vittime di Potočari e del bosco"></iframe>
+```
+
+### Altezza automatica (facoltativo, consigliato)
+
+Con l'altezza fissa resta un po' di spazio bianco sul desktop, perché i grafici sono più
+compatti quando la colonna è larga. Ogni grafico comunica la propria altezza reale alla
+pagina che lo ospita. Incollare **una volta sola** nella pagina dell'articolo:
+
+```html
+<script>
+window.addEventListener('message', function (e) {
+  var d = e.data;
+  if (!d || d.type !== 'fp-embed-height') return;
+  var frames = document.querySelectorAll('iframe');
+  for (var i = 0; i < frames.length; i++) {
+    if (frames[i].contentWindow === e.source) frames[i].style.height = d.height + 'px';
+  }
+});
+</script>
+```
+
+Se il CMS non consente script inline, lasciare l'altezza fissa: funziona comunque.
+
+---
+
+## Fonti
+
+**Grafico 1 — anno di nascita.** Nomi dall'elenco del Memoriale di Potočari
+([Remembering Srebrenica](https://srebrenica.org.uk/what-happened/list-victims)); anni di
+nascita da [RFE/RL, *Faces of Srebrenica*](https://www.rferl.org/a/27114531.html), 2015.
+8.373 persone, di cui 8.150 con anno di nascita noto e 223 senza, raccolte nella colonna
+separata a destra.
+
+**Grafico 2 — Potočari e il bosco.** Helge Brunborg, Ewa Tabeau, Arve Hetland,
+[*Missing and Dead from Srebrenica: the 2005 Report and List*](https://www.icty.org/x/file/About/OTP/War_Demographics/en/popovic_srebrenica_050916.pdf),
+ICTY — Ufficio del Procuratore, perizia per il processo Popović e altri (IT-05-88),
+16 novembre 2005, tabelle 9b e 9c. Universo: 7.661 persone.
+
+### Avvertenze
+
+- I due grafici poggiano su **universi diversi** (8.373 e 7.661), con criteri di inclusione
+  diversi. Non vanno sommati né sovrapposti. Le loro distribuzioni per età, calcolate in
+  modo indipendente, coincidono entro sei decimi di punto in ogni classe.
+- La cifra ufficiale citata di solito è 8.372, ma due fonti indipendenti elencano
+  entrambe 8.373 nomi, e i due elenchi coincidono record per record.
+- Si usa **l'anno di nascita e mai la data completa**: nella fonte 490 persone risultano
+  nate il 1º gennaio contro le 22 attese per caso, segnaposto per «anno noto, giorno
+  ignoto». L'età indicata può quindi oscillare di un anno.
+
+---
+
+Grafici creati con Claude Opus 5.
