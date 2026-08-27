@@ -6,7 +6,7 @@ Due grafici interattivi autonomi, pronti per GitHub Pages e per l'embed via ifra
 |---|---|---|
 | `coorti/` | Le 8.373 vittime di Srebrenica per anno di nascita | `740` |
 | `due-srebrenica/` | Le due Srebrenica: le età di chi morì a Potočari e di chi morì nel bosco | `660` |
-| `cognomi/` | I cognomi delle 8.373 vittime di Srebrenica (nuvola di parole) | `880` |
+| `cognomi/` | I cognomi delle 8.373 vittime di Srebrenica (nuvola di parole) | `940` |
 
 Ogni file è autonomo: nessuna libreria esterna, nessuna chiamata di rete a runtime.
 L'unica risorsa remota sono i font Google (Newsreader e Archivo), con fallback di sistema
@@ -62,7 +62,7 @@ Sostituire `<utente>` con il proprio nome utente GitHub.
 
 ```html
 <iframe src="https://<utente>.github.io/srebrenica-grafici/cognomi/"
-        width="100%" height="880" scrolling="no" loading="lazy"
+        width="100%" height="940" scrolling="no" loading="lazy"
         style="border:0;display:block;max-width:100%"
         title="I cognomi delle 8.373 vittime di Srebrenica"></iframe>
 ```
