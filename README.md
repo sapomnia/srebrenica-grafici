@@ -4,7 +4,7 @@ Due grafici interattivi autonomi, pronti per GitHub Pages e per l'embed via ifra
 
 | Cartella | Grafico | Altezza consigliata |
 |---|---|---|
-| `coorti/` | Le 8.373 vittime di Srebrenica, una per una, per anno di nascita | `740` |
+| `coorti/` | Le 8.373 vittime di Srebrenica per anno di nascita | `740` |
 | `due-srebrenica/` | Le due Srebrenica: le età di chi morì a Potočari e di chi morì nel bosco | `660` |
 
 Ogni file è autonomo: nessuna libreria esterna, nessuna chiamata di rete a runtime.
