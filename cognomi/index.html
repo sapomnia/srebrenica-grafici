@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I cognomi delle vittime di Srebrenica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Archivo:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F7F7F4; --ink:#16211C; --dim:#5A6A61; --rule:#DCDFD8;
+  --mark:47,74,63; --accent:#9C7430;
+  --pot:#5E7F54; --forest:#46658A;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased}
+.fp{max-width:900px;margin:0 auto;padding:20px 18px 14px;display:flex;
+  flex-direction:column;gap:0}
+h1{font-family:var(--serif);font-weight:400;margin:0;
+  font-size:clamp(21px,2.9vw,27px);line-height:1.18;letter-spacing:-.011em;
+  text-wrap:balance;color:var(--ink)}
+.source{font-size:12px;line-height:1.45;color:var(--dim);margin:9px 0 0;
+  max-width:74ch}
+.chart{margin-top:20px}
+.readout{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;min-height:17px;
+  font-variant-numeric:tabular-nums;margin-bottom:7px}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.credit{margin-top:16px;padding-top:11px;border-top:1px solid var(--rule);
+  font-size:11px;color:var(--dim);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cloud{position:relative;width:100%;overflow:hidden}
+.cloud .w{position:absolute;white-space:nowrap;font-family:var(--serif);
+  font-weight:500;cursor:default;-webkit-font-smoothing:antialiased}
+.cloud .w:hover{color:var(--accent)!important}
+
+</style>
+</head>
+<body>
+<div class="fp">
+  <h1>I cognomi delle 8.373 vittime di Srebrenica</h1>
+  <p class="source">Fonte: elenco del Memoriale di Poto&ccaron;ari (Remembering Srebrenica) e RFE/RL, &laquo;Faces of Srebrenica&raquo;, 2015. La dimensione di ogni cognome cresce con la radice quadrata del numero di vittime che lo portano. <span id="sel"></span></p>
+  <div class="chart">
+    <p class="readout" id="readout">&nbsp;</p>
+    <div id="cloud" class="cloud"></div>
+  </div>
+  <p class="credit">Grafico creato con Claude Opus 5</p>
+</div>
+<script>
+var EMBED_ID='srebrenica-cognomi';
+var WORDS=[["Hasanovi\u0107",301],["Omerovi\u0107",239],["Salihovi\u0107",229],["Ali\u0107",228],["Mehmedovi\u0107",224],["Muji\u0107",185],["Mustafi\u0107",184],["Osmanovi\u0107",173],["Halilovi\u0107",164],["Avdi\u0107",162],["Selimovi\u0107",144],["Sulji\u0107",139],["Ibrahimovi\u0107",134],["Smajlovi\u0107",111],["Ahmetovi\u0107",109],["Hod\u017ei\u0107",109],["Salki\u0107",109],["Deli\u0107",107],["Husi\u0107",107],["Ademovi\u0107",99],["Smaji\u0107",91],["Bekti\u0107",82],["Muminovi\u0107",81],["Gabelji\u0107",79],["Mehi\u0107",78],["Nuki\u0107",75],["Jahi\u0107",70],["Jusi\u0107",69],["Be\u0107irovi\u0107",64],["Begi\u0107",64],["Ibi\u0161evi\u0107",64],["Rami\u0107",61],["Muhi\u0107",57],["Hasi\u0107",56],["Husejnovi\u0107",56],["Memi\u0107",55],["Musi\u0107",54],["Sulejmanovi\u0107",53],["D\u017eananovi\u0107",48],["Kadri\u0107",47],["Krd\u017ei\u0107",43],["Hajdarevi\u0107",42],["Huki\u0107",42],["Huremovi\u0107",42],["Me\u0161anovi\u0107",41],["Ma\u0161i\u0107",40],["Sinanovi\u0107",40],["Mali\u0107",39],["Beganovi\u0107",38],["Malagi\u0107",38],["Tabakovi\u0107",36],["Ori\u0107",35],["\u010civi\u0107",34],["Fejzi\u0107",34],["Muratovi\u0107",34],["Efendi\u0107",33],["Ja\u0161arevi\u0107",33],["Muj\u010dinovi\u0107",33],["Dedi\u0107",31],["Mujki\u0107",30],["Dautovi\u0107",29],["\u0110ozi\u0107",29],["Memi\u0161evi\u0107",29],["Hafizovi\u0107",28],["Mehanovi\u0107",28],["Mujanovi\u0107",28],["Dervi\u0161evi\u0107",27],["Isakovi\u0107",27],["Tihi\u0107",27],["Zuki\u0107",27],["D\u017eani\u0107",26],["Hrnji\u0107",26],["Alji\u0107",25],["Ibri\u0107",25],["Mand\u017ei\u0107",25],["Rahmi\u0107",25],["Begovi\u0107",24],["Cvrk",24],["Durakovi\u0107",24],["Kabilovi\u0107",24],["Klempi\u0107",24],["Muharemovi\u0107",24],["Kari\u0107",23],["Rizvanovi\u0107",23],["Zukanovi\u0107",23],["Ejubovi\u0107",22],["Hrustanovi\u0107",22],["Hrusti\u0107",22],["Jakubovi\u0107",22],["Jusufovi\u0107",22],["Jusupovi\u0107",22],["\u0160e\u010di\u0107",22],["Ati\u0107",21],["Gurdi\u0107",21],["Had\u017ei\u0107",21],["Harba\u0161",21],["Mahmutovi\u0107",21],["Malki\u0107",21],["Nuhanovi\u0107",21],["Pitarevi\u0107",21],["Hirki\u0107",20],["Huseinovi\u0107",20],["Mu\u0161ki\u0107",20],["Aljkanovi\u0107",19],["Hamzi\u0107",19],["Suba\u0161i\u0107",19],["\u0160abi\u0107",19],["\u0160piodi\u0107",19],["Turkovi\u0107",19],["Ikanovi\u0107",18],["Ahmi\u0107",17],["Dautba\u0161i\u0107",17],["Dudi\u0107",17],["Dizdarevi\u0107",16],["\u0110ogaz",16],["Hamzabegovi\u0107",16],["Husejinovi\u0107",16],["Im\u0161irovi\u0107",16],["Talovi\u0107",16],["Vejzovi\u0107",16],["Veli\u0107",16],["Alemi\u0107",15],["Bajramovi\u0107",15],["Bumbulovi\u0107",15],["\u010camd\u017ei\u0107",15],["Jugovi\u0107",15],["Ljeskovica",15],["Mekani\u0107",15],["Rid\u017ei\u0107",15],["Ri\u0111i\u0107",15],["Sejdinovi\u0107",15],["Zuhri\u0107",15],["Alihod\u017ei\u0107",14],["Begzadi\u0107",14],["Loli\u0107",14],["Mehinovi\u0107",14],["Sal\u010dinovi\u0107",14],["Sejmenovi\u0107",14],["Bajraktarevi\u0107",13],["Buljuba\u0161i\u0107",13],["Buri\u0107",13],["\u010comi\u0107",13],["Kand\u017eetovi\u0107",13],["Leme\u0161",13],["Omi\u0107",13],["\u0160abanovi\u0107",13],["Alispahi\u0107",12],["\u010cikari\u0107",12],["Gu\u0161i\u0107",12],["Korkutovi\u0107",12],["Muj\u010di\u0107",12],["Porobi\u0107",12],["Red\u017ei\u0107",12],["Siru\u010di\u0107",12],["\u0160iljkovi\u0107",12],["Vranjkovina",12],["Be\u010di\u0107",11],["\u0106erimovi\u0107",11],["Imamovi\u0107",11],["Kaji\u0107",11],["Karda\u0161evi\u0107",11],["Mulali\u0107",11],["Numanovi\u0107",11],["Pa\u0161i\u0107",11],["Piri\u0107",11],["\u0160ehi\u0107",11],["Tursunovi\u0107",11],["Aj\u0161i\u0107",10],["Garaljevi\u0107",10],["Haki\u0107",10],["Huri\u0107",10],["Kahri\u0107",10],["Kapid\u017ei\u0107",10],["Merd\u017ei\u0107",10],["Pali\u0107",10],["Perhatovi\u0107",10],["Rizvi\u0107",10]], TOT=8373;
+var IT=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
+(function(){
+  var box=document.getElementById('cloud'), out=document.getElementById('readout');
+  var meas=document.createElement('canvas').getContext('2d');
+  var MAXV=WORDS[0][1];
+  var lastW=0;
+
+  function build(){
+    var W=box.clientWidth; if(!W) return;
+    var MINV = W>=620 ? 10 : (W>=430 ? 20 : 30);
+    var use=[]; for(var q=0;q<WORDS.length;q++) if(WORDS[q][1]>=MINV) use.push(WORDS[q]);
+    var covered=0; for(var q=0;q<use.length;q++) covered+=use[q][1];
+    document.getElementById('sel').innerHTML='I cognomi distinti sono 526 in tutto: qui sono '+
+      'mostrati i '+use.length+' che contano almeno '+MINV+' vittime, e insieme coprono il '+
+      (covered/TOT*100).toFixed(1).replace('.',',')+'% dei morti.';
+    var SMAX=Math.max(17,Math.min(32,W*0.039));
+    var SMIN=Math.max(8.5,Math.min(10.5,W*0.0135));
+    var items=[];
+    for(var i=0;i<use.length;i++){
+      var v=use[i][1];
+      var size=SMIN+(SMAX-SMIN)*Math.sqrt(v/MAXV);
+      meas.font='500 '+size.toFixed(1)+'px Newsreader, Georgia, serif';
+      var w=Math.ceil(meas.measureText(use[i][0]).width)+4;
+      var h=Math.ceil(size*1.16);
+      items.push({t:use[i][0],v:v,s:size,w:w,h:h});
+    }
+    var area=0; for(var i=0;i<items.length;i++) area+=items[i].w*items[i].h;
+    var H=Math.max(240,Math.round(area/0.45/W));
+    var placed=null;
+    for(var attempt=0;attempt<7;attempt++){
+      placed=pack(items,W,H);
+      if(placed) break;
+      H=Math.round(H*1.18);
+    }
+    if(!placed){ placed=pack(items,W,H,true); }
+    render(placed,W,H,SMAX,SMIN);
+  }
+
+  function pack(items,W,H,force){
+    var CELL=3, gw=Math.ceil(W/CELL), gh=Math.ceil(H/CELL);
+    var grid=new Uint8Array(gw*gh), res=[];
+    var cx=W/2, cy=H/2, ASPECT=H/W;
+    function free(x,y,w,h){
+      if(x<0||y<0||x+w>W||y+h>H) return false;
+      var x0=(x/CELL)|0, y0=(y/CELL)|0, x1=((x+w)/CELL)|0, y1=((y+h)/CELL)|0;
+      if(x1>=gw) x1=gw-1; if(y1>=gh) y1=gh-1;
+      for(var j=y0;j<=y1;j++){ var o=j*gw;
+        for(var i=x0;i<=x1;i++) if(grid[o+i]) return false; }
+      return true;
+    }
+    function mark(x,y,w,h){
+      var x0=(x/CELL)|0, y0=(y/CELL)|0, x1=((x+w)/CELL)|0, y1=((y+h)/CELL)|0;
+      if(x1>=gw) x1=gw-1; if(y1>=gh) y1=gh-1;
+      for(var j=y0;j<=y1;j++){ var o=j*gw;
+        for(var i=x0;i<=x1;i++) grid[o+i]=1; }
+    }
+    for(var k=0;k<items.length;k++){
+      var it=items[k], pw=it.w+3, ph=it.h+2, ok=false;
+      var phase=(k*2.399963)%6.283185;
+      var RMAX=Math.max(W,H), r=4, th=phase, guard=0;
+      while(r<RMAX && guard++<20000){
+        var px=Math.round(cx+r*Math.cos(th)-pw/2);
+        var py=Math.round(cy+r*Math.sin(th)*ASPECT-ph/2);
+        if(free(px,py,pw,ph)){
+          mark(px,py,pw,ph);
+          res.push({t:it.t,v:it.v,s:it.s,x:px+1,y:py+1,w:it.w,h:it.h});
+          ok=true; break;
+        }
+        var dth=Math.max(0.06,10/r);
+        th+=dth; r+=1.7*dth;
+      }
+      if(!ok && !force) return null;
+    }
+    return res;
+  }
+
+  function render(list,W,H,SMAX,SMIN){
+    box.style.height=H+'px';
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<list.length;i++){
+      var d=list[i];
+      var k=(d.s-SMIN)/Math.max(1,(SMAX-SMIN));
+      var sp=document.createElement('span');
+      sp.className='w';
+      sp.textContent=d.t;
+      sp.style.left=d.x+'px'; sp.style.top=d.y+'px';
+      sp.style.fontSize=d.s.toFixed(1)+'px';
+      sp.style.lineHeight=d.h+'px';
+      sp.style.color='rgb('+Math.round(126-96*k)+','+Math.round(143-90*k)+','+Math.round(133-92*k)+')';
+      sp.setAttribute('data-v',d.v);
+      sp.title=d.t+': '+d.v+(d.v===1?' vittima':' vittime');
+      frag.appendChild(sp);
+    }
+    box.innerHTML=''; box.appendChild(frag);
+  }
+
+  box.addEventListener('pointermove',function(e){
+    var el=e.target;
+    if(el&&el.className==='w'){
+      var v=+el.getAttribute('data-v');
+      out.textContent=el.textContent+' \u00b7 '+IT(v)+(v===1?' vittima \u00b7 ':' vittime \u00b7 ')+
+        (v/TOT*100).toFixed(1).replace('.',',')+'% dei morti';
+    } else out.innerHTML='&nbsp;';
+  });
+  box.addEventListener('pointerleave',function(){ out.innerHTML='&nbsp;'; });
+
+  function go(){ var w=box.clientWidth; if(!w||w===lastW) return; lastW=w; build(); }
+  build(); lastW=box.clientWidth;
+  addEventListener('resize',go);
+  if(typeof ResizeObserver==='function') new ResizeObserver(go).observe(box);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ lastW=0; go(); });
+})();
+/* comunica l'altezza al documento che ospita l'iframe */
+(function(){
+  var last=0;
+  function send(){
+    var h=Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if(h===last) return; last=h;
+    try{ parent.postMessage({type:'fp-embed-height',id:EMBED_ID,height:h},'*'); }catch(e){}
+  }
+  addEventListener('load',send); addEventListener('resize',send);
+  setTimeout(send,120); setTimeout(send,600); setTimeout(send,1500);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(send);
+})();
+
+</script>
+
+</body>
+</html>

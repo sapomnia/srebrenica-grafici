@@ -6,6 +6,7 @@ Due grafici interattivi autonomi, pronti per GitHub Pages e per l'embed via ifra
 |---|---|---|
 | `coorti/` | Le 8.373 vittime di Srebrenica per anno di nascita | `740` |
 | `due-srebrenica/` | Le due Srebrenica: le età di chi morì a Potočari e di chi morì nel bosco | `660` |
+| `cognomi/` | I cognomi delle 8.373 vittime di Srebrenica (nuvola di parole) | `880` |
 
 Ogni file è autonomo: nessuna libreria esterna, nessuna chiamata di rete a runtime.
 L'unica risorsa remota sono i font Google (Newsreader e Archivo), con fallback di sistema
@@ -59,6 +60,13 @@ Sostituire `<utente>` con il proprio nome utente GitHub.
         title="Le due Srebrenica: le età delle vittime di Potočari e del bosco"></iframe>
 ```
 
+```html
+<iframe src="https://<utente>.github.io/srebrenica-grafici/cognomi/"
+        width="100%" height="880" scrolling="no" loading="lazy"
+        style="border:0;display:block;max-width:100%"
+        title="I cognomi delle 8.373 vittime di Srebrenica"></iframe>
+```
+
 ### Altezza automatica (facoltativo, consigliato)
 
 Con l'altezza fissa resta un po' di spazio bianco sul desktop, perché i grafici sono più
@@ -90,6 +98,14 @@ nascita da [RFE/RL, *Faces of Srebrenica*](https://www.rferl.org/a/27114531.html
 8.373 persone, di cui 8.150 con anno di nascita noto e 223 senza, raccolte nella colonna
 separata a destra.
 
+**Grafico 3 — i cognomi.** Stesse fonti del grafico 1. I cognomi distinti sono 526.
+La nuvola ne mostra 177 (quelli con almeno 10 vittime, l'87,5% dei morti) su schermo largo,
+103 su tablet e 60 su telefono: la soglia si adatta alla larghezza e il sottotitolo del
+grafico dichiara sempre che cosa è effettivamente a schermo. La dimensione del testo cresce
+con la radice quadrata del numero di vittime. **Attenzione:** la nuvola serve a mostrare la
+concentrazione dei cognomi, non a confrontarli fra loro — l'occhio non legge le aree con
+precisione. Per i confronti usare `04_cognomi.csv`.
+
 **Grafico 2 — Potočari e il bosco.** Helge Brunborg, Ewa Tabeau, Arve Hetland,
 [*Missing and Dead from Srebrenica: the 2005 Report and List*](https://www.icty.org/x/file/About/OTP/War_Demographics/en/popovic_srebrenica_050916.pdf),
 ICTY — Ufficio del Procuratore, perizia per il processo Popović e altri (IT-05-88),
@@ -102,6 +118,9 @@ ICTY — Ufficio del Procuratore, perizia per il processo Popović e altri (IT-0
   modo indipendente, coincidono entro sei decimi di punto in ogni classe.
 - La cifra ufficiale citata di solito è 8.372, ma due fonti indipendenti elencano
   entrambe 8.373 nomi, e i due elenchi coincidono record per record.
+- I cognomi distinti sono **526, non 529**: la pagina inglese del Memoriale mescola due
+  caratteri diversi per la lettera Đ (U+0110 e U+00D0) e spezza sette cognomi in doppioni.
+  Il conteggio va fatto sulla versione RFE/RL dei nomi.
 - Si usa **l'anno di nascita e mai la data completa**: nella fonte 490 persone risultano
   nate il 1º gennaio contro le 22 attese per caso, segnaposto per «anno noto, giorno
   ignoto». L'età indicata può quindi oscillare di un anno.
