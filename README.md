@@ -1,6 +1,6 @@
 # Grafici Srebrenica
 
-Due grafici interattivi autonomi, pronti per GitHub Pages e per l'embed via iframe.
+Tre grafici interattivi autonomi, pronti per GitHub Pages e per l'embed via iframe.
 
 | Cartella | Grafico | Altezza consigliata |
 |---|---|---|
