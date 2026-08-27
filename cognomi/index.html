@@ -67,9 +67,12 @@ var IT=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
     var MINV = W>=620 ? 10 : (W>=430 ? 20 : 30);
     var use=[]; for(var q=0;q<WORDS.length;q++) if(WORDS[q][1]>=MINV) use.push(WORDS[q]);
     var covered=0; for(var q=0;q<use.length;q++) covered+=use[q][1];
+    var pct=(covered/TOT*100), ip=Math.floor(pct);
+    // elisione: uno, otto, undici, diciotto, ottanta... iniziano per vocale
+    var el=(ip===1||ip===8||ip===11||ip===18||(ip>=80&&ip<=89));
     document.getElementById('sel').innerHTML='I cognomi distinti sono 526 in tutto: qui sono '+
-      'mostrati i '+use.length+' che contano almeno '+MINV+' vittime, e insieme coprono il '+
-      (covered/TOT*100).toFixed(1).replace('.',',')+'% dei morti.';
+      'mostrati i '+use.length+' che contano almeno '+MINV+' vittime, e insieme coprono '+
+      (el?'l&rsquo;':'il ')+pct.toFixed(1).replace('.',',')+'% dei morti.';
     var SMAX=Math.max(17,Math.min(32,W*0.039));
     var SMIN=Math.max(8.5,Math.min(10.5,W*0.0135));
     var items=[];
