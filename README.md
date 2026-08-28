@@ -5,7 +5,7 @@ Tre grafici interattivi autonomi, pronti per GitHub Pages e per l'embed via ifra
 | Cartella | Grafico | Altezza consigliata |
 |---|---|---|
 | `coorti/` | Le 8.373 vittime di Srebrenica per anno di nascita | `740` |
-| `due-srebrenica/` | Le due Srebrenica: le età di chi morì a Potočari e di chi morì nel bosco | `660` |
+| `due-srebrenica/` | Le due Srebrenica: le età di chi scomparve a Potočari e di chi scomparve nel bosco | `660` |
 | `cognomi/` | I cognomi delle 8.373 vittime di Srebrenica (nuvola di parole) | `960` |
 
 Ogni file è autonomo: nessuna libreria esterna, nessuna chiamata di rete a runtime.
@@ -57,7 +57,7 @@ Sostituire `<utente>` con il proprio nome utente GitHub.
 <iframe src="https://<utente>.github.io/srebrenica-grafici/due-srebrenica/"
         width="100%" height="660" scrolling="no" loading="lazy"
         style="border:0;display:block;max-width:100%"
-        title="Le due Srebrenica: le età delle vittime di Potočari e del bosco"></iframe>
+        title="Le due Srebrenica: le età di chi scomparve a Potočari e nel bosco"></iframe>
 ```
 
 ```html
@@ -109,7 +109,10 @@ precisione. Per i confronti usare `04_cognomi.csv`.
 **Grafico 2 — Potočari e il bosco.** Helge Brunborg, Ewa Tabeau, Arve Hetland,
 [*Missing and Dead from Srebrenica: the 2005 Report and List*](https://www.icty.org/x/file/About/OTP/War_Demographics/en/popovic_srebrenica_050916.pdf),
 ICTY — Ufficio del Procuratore, perizia per il processo Popović e altri (IT-05-88),
-16 novembre 2005, tabelle 9b e 9c. **Attenzione: il grafico mostra solo due dei quattordici
+16 novembre 2005, tabelle 9b e 9c. La perizia classifica per **luogo di sparizione** — dove la
+persona fu vista viva l'ultima volta — che il rapporto stesso (p. 4) precisa non essere
+necessariamente il luogo dell'uccisione: per questo il titolo dice «scomparve» e non «morì».
+**Attenzione: il grafico mostra solo due dei quattordici
 luoghi di sparizione** — 3.155 persone, il 41% delle 7.661 della lista ICTY. Le altre 4.506
 morirono a Kravica, Konjević Polje, Kamenica e altrove e non compaiono in nessuna delle due
 colonne. Per questo i conteggi per fascia d'età di questo grafico sono più bassi di quelli
