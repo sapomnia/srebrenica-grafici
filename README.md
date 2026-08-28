@@ -109,7 +109,11 @@ precisione. Per i confronti usare `04_cognomi.csv`.
 **Grafico 2 — Potočari e il bosco.** Helge Brunborg, Ewa Tabeau, Arve Hetland,
 [*Missing and Dead from Srebrenica: the 2005 Report and List*](https://www.icty.org/x/file/About/OTP/War_Demographics/en/popovic_srebrenica_050916.pdf),
 ICTY — Ufficio del Procuratore, perizia per il processo Popović e altri (IT-05-88),
-16 novembre 2005, tabelle 9b e 9c. Universo: 7.661 persone.
+16 novembre 2005, tabelle 9b e 9c. **Attenzione: il grafico mostra solo due dei quattordici
+luoghi di sparizione** — 3.155 persone, il 41% delle 7.661 della lista ICTY. Le altre 4.506
+morirono a Kravica, Konjević Polje, Kamenica e altrove e non compaiono in nessuna delle due
+colonne. Per questo i conteggi per fascia d'età di questo grafico sono più bassi di quelli
+del grafico 1, che invece copre tutte le vittime: **le due serie non vanno confrontate**.
 
 ### Avvertenze
 
