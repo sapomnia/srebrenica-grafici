@@ -155,7 +155,12 @@ var IT=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
   function send(){
     var h=Math.ceil(document.documentElement.getBoundingClientRect().height);
     if(h===last) return; last=h;
-    try{ parent.postMessage({type:'fp-embed-height',id:EMBED_ID,height:h},'*'); }catch(e){}
+    try{
+      /* formato it: {tipo, altezza} */
+      parent.postMessage({tipo:EMBED_ID+'-altezza',altezza:h},'*');
+      /* formato precedente, mantenuto per compatibilita' */
+      parent.postMessage({type:'fp-embed-height',id:EMBED_ID,height:h},'*');
+    }catch(e){}
   }
   addEventListener('load',send); addEventListener('resize',send);
   setTimeout(send,120); setTimeout(send,600); setTimeout(send,1500);
